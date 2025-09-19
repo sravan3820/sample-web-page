@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Samskruti College - Login App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: linear-gradient(to right, rgb(76, 169, 185), rgb(7, 168, 23));
+            color: white;
+        }
+
+        .profile{
+         
+      
+            background-color:lavender;
+            padding: 10px;
+            border-radius: 50%;
+         
+
+        }
+        .cred{
+            text-align: left;
+            padding: 10px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 40px auto;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.5);    
+        }
+
+        h2 {
+            text-align: center;
+            color: #fff;
+        }
+
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: none;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #2e8b57;
+            color: white;
+            border: none;
+            cursor: pointer;
+            margin-top: 10px;
+            border-radius: 5px;
+        }
+
+        #userDetails {
+            display: none;
+        }
+
+        .profile-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .profile-pic {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 3px solid white;
+        }
+
+        .edit-section {
+            margin-top: 20px;
+            background-color: rgba(0, 0, 0, 0.4);
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        label {
+            font-weight: bold;
+            color: white;
+        }
+
+        #errorMessage {
+            color: yellow;
+            text-align: center;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+<div  CLASS="cred">
+    <img  class="profile" src="https://scontent.fhyd14-1.fna.fbcdn.net/v/t39.30808-6/550722451_1339435691056188_4855484508204831599_n.jpg?stp=c0.94.994.994a_dst-jpg_s206x206_tt6&_nc_cat=106&ccb=1-7&_nc_sid=714c7a&_nc_ohc=S3o-qi-ElhUQ7kNvwFUCfiR&_nc_oc=AdndeTNCoVdWxRHwqBgQYYqI095y5s3eKGaWCmrpcnhANhUm6yFDq0MVFgg0HrSLfIjGtVviwmLbqqkgUbuU6UVq&_nc_zt=23&_nc_ht=scontent.fhyd14-1.fna&_nc_gid=bbKMIO5C7y4YellasQB75Q&oh=00_AfZO1bgWRHVirbW4PEdpe3CT-KC8ApBSID43ewANY5Bk6A&oe=68D35186" 
+    height="220px"width="220px" >
+
+<p><b>NAME  : SRAVAN</b></p>
+<P><b>BRANCH: CSD
+</b></P></div>
+
+ 
+    <div class="container" id="loginForm">
+        <h2>Login to Samskruti Portal</h2>
+        <label>Username:</label>
+        <input type="text" id="username" placeholder="Enter username">
+
+        <label>Password:</label>
+        <input type="password" id="password" placeholder="Enter password">
+
+        <p id="errorMessage"></p>
+
+        <button onclick="login()">Login</button>
+    </div>
+
+    <div class="container" id="userDetails">
+        <h2>Welcome to Samskruti College</h2>
+
+        <div class="profile-section">
+       
+            <img src="https://scontent.fhyd14-1.fna.fbcdn.net/v/t39.30808-6/550722451_1339435691056188_4855484508204831599_n.jpg?stp=c0.94.994.994a_dst-jpg_s206x206_tt6&_nc_cat=106&ccb=1-7&_nc_sid=714c7a&_nc_ohc=S3o-qi-ElhUQ7kNvwFUCfiR&_nc_oc=AdndeTNCoVdWxRHwqBgQYYqI095y5s3eKGaWCmrpcnhANhUm6yFDq0MVFgg0HrSLfIjGtVviwmLbqqkgUbuU6UVq&_nc_zt=23&_nc_ht=scontent.fhyd14-1.fna&_nc_gid=bbKMIO5C7y4YellasQB75Q&oh=00_AfZO1bgWRHVirbW4PEdpe3CT-KC8ApBSID43ewANY5Bk6A&oe=68D35186" alt="Profile Pic" class="profile-pic">
+            <div>
+                <p><strong>Name:</strong> <span id="displayName">Sravan</span></p>
+                <p><strong>Username:</strong> <span id="displayUsername">student</span></p>
+                <p><strong>Branch:</strong> <span id="displayBranch">Computer Science</span></p>
+            </div>
+        </div>
+
+        <button onclick="logout()">Logout</button>
+
+        <div class="edit-section">
+            <h3>Edit Profile</h3>
+
+            <label>New Username:</label>
+            <input type="text" id="newUsername" placeholder="Enter new username">
+
+            <label>New Password:</label>
+            <input type="password" id="newPassword" placeholder="Enter new password">
+
+            <label>New Branch:</label>
+            <input type="text" id="newBranch" placeholder="Enter new branch name">
+
+            <button onclick="updateDetails()">Update Details</button>
+        </div>
+    </div>
+
+    <script>
+        // Default User
+        let user = {
+            name: "Sravan",
+            username: "student",
+            password: "1234",
+            branch: "Computer Science"
+        };
+
+        // Login Function
+        function login() {
+            const enteredUsername = document.getElementById("username").value.trim();
+            const enteredPassword = document.getElementById("password").value.trim();
+
+            if (enteredUsername === user.username && enteredPassword === user.password) {
+                document.getElementById("loginForm").style.display = "none";
+                document.getElementById("userDetails").style.display = "block";
+
+                document.getElementById("displayName").textContent = user.name;
+                document.getElementById("displayUsername").textContent = user.username;
+                document.getElementById("displayBranch").textContent = user.branch;
+                document.getElementById("errorMessage").textContent = "";
+            } else {
+                document.getElementById("errorMessage").textContent = "Invalid username or password!";
+            }
+        }
+
+        // Logout Function
+        function logout() {
+            document.getElementById("userDetails").style.display = "none";
+            document.getElementById("loginForm").style.display = "block";
+            document.getElementById("username").value = "";
+            document.getElementById("password").value = "";
+        }
+
+        // Update Profile Function
+        function updateDetails() {
+            const newUsername = document.getElementById("newUsername").value.trim();
+            const newPassword = document.getElementById("newPassword").value.trim();
+            const newBranch = document.getElementById("newBranch").value.trim();
+
+            if (newUsername !== "") {
+                user.username = newUsername;
+                document.getElementById("displayUsername").textContent = newUsername;
+            }
+
+            if (newPassword !== "") {
+                user.password = newPassword;
+            }
+
+            if (newBranch !== "") {
+                user.branch = newBranch;
+                document.getElementById("displayBranch").textContent = newBranch;
+            }
+
+            document.getElementById("newUsername").value = "";
+            document.getElementById("newPassword").value = "";
+            document.getElementById("newBranch").value = "";
+
+            alert("Profile updated successfully!");
+        }
+    </script>
+
+</body>
+</html>
